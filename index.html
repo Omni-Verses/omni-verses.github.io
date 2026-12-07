@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omni-Modal Intelligence | Omni-Verses</title>
+  <meta
+    name="description"
+    content="A research hub for Omni-Modal Intelligence (Omni-Verses): omni-modal foundation models, skills, agents, and community resources."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Cormorant+Garamond:wght@500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --bg-soft: #fbf8f2;
+      --surface: rgba(255, 252, 246, 0.8);
+      --surface-strong: rgba(255, 252, 246, 0.94);
+      --surface-dark: #1d2940;
+      --line: rgba(26, 36, 52, 0.12);
+      --line-strong: rgba(26, 36, 52, 0.2);
+      --text: #162033;
+      --muted: rgba(22, 32, 51, 0.76);
+      --muted-soft: rgba(22, 32, 51, 0.58);
+      --navy: #213a63;
+      --teal: #b24f5c;
+      --gold: #d88a4a;
+      --coral: #d5674f;
+      --glow: rgba(178, 79, 92, 0.18);
+      --shadow-xl: 0 28px 70px rgba(17, 24, 39, 0.12);
+      --shadow-lg: 0 16px 42px rgba(17, 24, 39, 0.1);
+      --shadow-sm: 0 10px 24px rgba(17, 24, 39, 0.08);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --maxw: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(213, 157, 61, 0.12), transparent 30%),
+        radial-gradient(circle at 88% 14%, rgba(178, 79, 92, 0.12), transparent 28%),
+        radial-gradient(circle at 58% 88%, rgba(33, 58, 99, 0.08), transparent 26%),
+        linear-gradient(180deg, #f3ede3 0%, #f8f4ee 32%, #f7f1e8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 85%);
+      opacity: 0.3;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      width: min(var(--maxw), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+      margin-bottom: 22px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(255, 251, 244, 0.9), rgba(248, 241, 230, 0.82)),
+        radial-gradient(circle at 16% 50%, rgba(213, 157, 61, 0.12), transparent 30%),
+        radial-gradient(circle at 86% 40%, rgba(178, 79, 92, 0.1), transparent 26%);
+      color: var(--text);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      flex: 0 0 auto;
+      background:
+        radial-gradient(circle at 28% 30%, rgba(255, 255, 255, 0.92), transparent 28%),
+        linear-gradient(135deg, #f0b07a, var(--teal) 50%, #5b4a8b 78%, var(--navy));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 10px 25px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted-soft);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: rgba(22, 32, 51, 0.8);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f0b657, #d77752);
+      color: #1c2432;
+      box-shadow: 0 12px 24px rgba(213, 157, 61, 0.22);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: calc(var(--radius-xl) + 4px);
+      padding: 38px;
+      background:
+        linear-gradient(135deg, rgba(255, 251, 244, 0.96), rgba(247, 240, 230, 0.94)),
+        radial-gradient(circle at 12% 18%, rgba(213, 157, 61, 0.18), transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(178, 79, 92, 0.16), transparent 26%),
+        radial-gradient(circle at 50% 100%, rgba(33, 58, 99, 0.08), transparent 32%);
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      color: var(--text);
+      box-shadow: var(--shadow-xl);
+      isolation: isolate;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      top: -140px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(178, 79, 92, 0.16), transparent 68%);
+    }
+
+    .hero::after {
+      width: 360px;
+      height: 360px;
+      left: -140px;
+      bottom: -170px;
+      background: radial-gradient(circle, rgba(213, 157, 61, 0.14), transparent 68%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(420px, 1.04fr);
+      gap: 34px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-titleline {
+      display: flex;
+      align-items: baseline;
+      gap: 0.16em;
+      white-space: nowrap;
+      font-size: clamp(20px, 4vw, 44px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-acronym {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38em;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hero-divider {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.08em;
+      color: rgba(22, 32, 51, 0.48);
+    }
+
+    .hero-fullname {
+      font-size: 1.1em;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--teal);
+    }
+
+    .hero-description {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-description p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.4;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .hero-description strong {
+      color: var(--text);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .visual-frame {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: rgba(255, 252, 246, 0.62);
+      box-shadow: 0 18px 34px rgba(17, 24, 39, 0.08);
+      overflow: hidden;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(213, 157, 61, 0.16), transparent 32%),
+        radial-gradient(circle at 80% 10%, rgba(178, 79, 92, 0.18), transparent 32%),
+        rgba(255, 255, 255, 0.3);
+    }
+
+    .visual-frame img {
+      width: 100%;
+      min-height: 430px;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid rgba(22, 32, 51, 0.08);
+      background: #fff;
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-block {
+      margin-top: 26px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: rgba(178, 79, 92, 0.5);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(34px, 4vw, 50px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .section-deck {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .connection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .connection-card {
+      position: relative;
+      min-height: 220px;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .connection-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(178, 79, 92, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .connection-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      margin-bottom: 14px;
+      background: rgba(33, 58, 99, 0.08);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .connection-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .connection-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .connection-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted-soft);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    #skills .cards-grid,
+    #agents .cards-grid,
+    #resources .cards-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .paper-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 26px;
+      background: rgba(255, 254, 251, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .paper-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(17, 24, 39, 0.14);
+      border-color: var(--line-strong);
+    }
+
+    .paper-media {
+      position: relative;
+      min-height: 270px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 14% 18%, rgba(213, 157, 61, 0.16), transparent 28%),
+        radial-gradient(circle at 84% 16%, rgba(178, 79, 92, 0.16), transparent 28%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(250, 245, 237, 0.92));
+    }
+
+    .paper-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 238px;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid rgba(22, 32, 51, 0.08);
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 14px 32px rgba(17, 24, 39, 0.08);
+    }
+
+    .paper-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .paper-card.model-card {
+      display: grid;
+      grid-template-columns: minmax(520px, 1.3fr) minmax(380px, 0.7fr);
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .paper-card.model-card .paper-media {
+      min-height: 100%;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+      padding: 18px;
+    }
+
+    .paper-card.model-card .paper-media img {
+      min-height: 100%;
+      height: 100%;
+    }
+
+    .paper-card.model-card .paper-body {
+      padding: 24px 22px;
+      justify-content: center;
+    }
+
+    .paper-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .paper-type,
+    .paper-status,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .paper-type {
+      background: rgba(33, 58, 99, 0.08);
+      color: var(--navy);
+    }
+
+    .paper-status {
+      background: rgba(213, 157, 61, 0.16);
+      color: #8b5f14;
+    }
+
+    .paper-card h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.28;
+    }
+
+    .paper-card h3 span {
+      color: var(--coral);
+      font-size: 0.76em;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .paper-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.72;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(178, 79, 92, 0.1);
+      color: var(--teal);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .card-actions a,
+    .card-actions span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card-actions a {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .card-actions a.primary-link {
+      background: linear-gradient(135deg, rgba(33, 58, 99, 0.96), rgba(178, 79, 92, 0.92));
+      border-color: transparent;
+      color: #fffdf9;
+      box-shadow: 0 12px 26px rgba(178, 79, 92, 0.18);
+    }
+
+    .card-actions span {
+      background: rgba(22, 32, 51, 0.05);
+      color: var(--muted-soft);
+      border: 1px dashed rgba(22, 32, 51, 0.14);
+    }
+
+    .survey-shell {
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(22, 32, 51, 0.18);
+      background:
+        radial-gradient(circle at 24% 20%, rgba(213, 157, 61, 0.18), transparent 34%),
+        radial-gradient(circle at 78% 26%, rgba(178, 79, 92, 0.16), transparent 30%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(250, 244, 236, 0.82));
+    }
+
+    .survey-shell-inner {
+      width: min(100%, 360px);
+      padding: 28px 24px;
+      border-radius: 22px;
+      text-align: center;
+      background: rgba(255, 252, 247, 0.88);
+      border: 1px solid rgba(22, 32, 51, 0.1);
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+    }
+
+    .survey-shell-inner strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .survey-shell-inner p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .awesome-shell {
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(22, 32, 51, 0.18);
+      background:
+        radial-gradient(circle at 20% 18%, rgba(213, 157, 61, 0.16), transparent 32%),
+        radial-gradient(circle at 80% 24%, rgba(178, 79, 92, 0.16), transparent 30%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(250, 244, 236, 0.82));
+    }
+
+    .awesome-shell-inner {
+      width: min(100%, 440px);
+      display: grid;
+      gap: 14px;
+      padding: 26px 24px;
+      border-radius: 22px;
+      text-align: center;
+      background: rgba(255, 252, 247, 0.9);
+      border: 1px solid rgba(22, 32, 51, 0.1);
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+    }
+
+    .awesome-shell-inner strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .awesome-shell-inner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .awesome-mini-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      margin: 0 auto;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(33, 58, 99, 0.08);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .awesome-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .awesome-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(178, 79, 92, 0.08);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .signal-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding: 8px 0 0;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .footer-note {
+      padding-top: 24px;
+      border-top: 1px solid rgba(22, 32, 51, 0.08);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .footer-contact {
+      margin-top: 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .footer-contact a {
+      color: var(--navy);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .connection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .paper-card.model-card {
+        grid-template-columns: 1fr;
+      }
+
+      .paper-card.model-card .paper-media {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar-inner,
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(var(--maxw), calc(100% - 20px));
+        padding-top: 14px;
+      }
+
+      .topbar {
+        top: 10px;
+      }
+
+      .topbar-inner,
+      .hero,
+      .section-block {
+        border-radius: 24px;
+      }
+
+      .hero,
+      .section-block {
+        padding: 22px;
+      }
+
+      .paper-media {
+        padding: 12px;
+      }
+
+      .brand-copy span {
+        white-space: normal;
+      }
+
+      .hero-titleline {
+        font-size: 16px;
+      }
+
+      .hero-description p {
+        font-size: 15px;
+        line-height: 1.82;
+      }
+
+      .visual-frame img {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <nav class="topbar" aria-label="Main navigation">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-copy">
+            <strong>Omni-Verses</strong>
+            <span>Omni-Modal Intelligence</span>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#skills">Skills</a>
+          <a href="#agents">Agents</a>
+          <a href="#resources">Resources</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-titleline">
+        <span class="hero-acronym">Omni</span>
+        <span class="hero-divider">:</span>
+        <span class="hero-fullname">Omni-Modal Intelligence</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-description">
+            <p>
+              <strong>Omni-Modal Intelligence</strong> aims to build intelligent systems that can
+              <strong>take in any and all modalities</strong> of the world, including text, images,
+              audio, video, documents, 3D assets, code, and diverse <strong>sensor and device signals</strong>,
+              and <strong>understand and reason over them jointly</strong>. Whereas any-to-any intelligence
+              centers on unified generation across arbitrary output modalities, omni-modal intelligence
+              centers on the <strong>breadth of perception</strong>: an open-ended input space in which
+              new kinds of signals keep arriving.
+            </p>
+
+            <p>
+              The core challenges lie in <strong>covering open-ended signals</strong> without hand-crafting
+              a pipeline for every format, in <strong>aligning heterogeneous inputs</strong> across time and
+              space, in <strong>grounding</strong> conclusions reliably in the evidence each signal provides,
+              and in <strong>perceiving continuously</strong> rather than one file at a time. This direction
+              therefore spans omni-modal <strong>foundation models</strong>, plug-and-play
+              <strong>skills</strong> for existing agents, and <strong>agents</strong> with open senses.
+              This page serves as a central hub for our representative <strong>skills</strong>,
+              <strong>agents</strong>, and <strong>community resources</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <img src="assets/introduction.jpg" alt="Overview figure for Omni-Modal Intelligence: many input signals converging into one core that reasons toward insights and decisions" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section-block" id="overview">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Overview</div>
+        </div>
+      </div>
+
+      <div class="connection-grid">
+        <article class="connection-card">
+          <div class="connection-index">01</div>
+          <h3>Omni skills</h3>
+          <p>Plug-and-play skill sets and runtimes that make today's coding agents omni-native, so they can understand, create, and coordinate content across modalities.</p>
+        </article>
+
+        <article class="connection-card">
+          <div class="connection-index">02</div>
+          <h3>Omni agents</h3>
+          <p>Agents with open senses that connect to arbitrary signals, files, streams, and devices, and keep perceiving the physical world over time.</p>
+        </article>
+
+        <article class="connection-card">
+          <div class="connection-index">03</div>
+          <h3>Community resources</h3>
+          <p>Curated collections of omni-modal papers, datasets, benchmarks, and tools that map the field and its open problems.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="skills">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Skills</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="paper-card model-card">
+          <div class="paper-media">
+            <img src="assets/skills/omni-io-teaser.jpg" alt="Teaser figure for Omni-IO Skills" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-topline">
+              <span class="paper-type">Skills &amp; MCP runtime</span>
+              <span class="paper-status">arXiv 2026</span>
+            </div>
+            <h3>Omni-IO Skills <span>Harnessing your agent omni-native</span></h3>
+            <p>
+              Omni-IO is a plug-and-play skill set and MCP runtime that lets coding agents understand,
+              create, and coordinate images, video, audio, documents, 3D assets, code, and web content
+              from natural-language requests. Starting from a real goal rather than a tool or file
+              format, the agent understands the inputs, plans the work, creates the required assets,
+              assembles complete deliverables, and inspects the result.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Agent Skills</span>
+              <span class="tag">MCP runtime</span>
+              <span class="tag">Cross-modal workflows</span>
+            </div>
+            <div class="card-actions">
+              <a class="primary-link" href="https://github.com/Omni-Verses/Omni-IO-Skill" target="_blank" rel="noreferrer">GitHub repo</a>
+              <a href="https://arxiv.org/abs/2609.31847" target="_blank" rel="noreferrer">Paper</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="agents">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Agents</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="paper-card model-card">
+          <div class="paper-media">
+            <div class="survey-shell">
+              <div class="survey-shell-inner">
+                <span class="paper-status">In progress</span>
+                <strong>Omni-Agent</strong>
+                <p>
+                  Giving agents open senses: any signal, any device, perceived continuously.
+                </p>
+                <div class="signal-chip-row">
+                  <span class="awesome-chip">Files</span>
+                  <span class="awesome-chip">Streams</span>
+                  <span class="awesome-chip">Sensors</span>
+                  <span class="awesome-chip">Devices</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="paper-body">
+            <div class="paper-topline">
+              <span class="paper-type">Omni agent</span>
+              <span class="paper-status">In progress</span>
+            </div>
+            <h3>Omni-Agent <span>An agent with open senses</span></h3>
+            <p>
+              Today's strongest agents reason well but perceive through a small, fixed set of inputs.
+              Omni-Agent aims to give agents open senses: a single interface through which any signal,
+              whether a file, a live stream, or a device, can be connected to mainstream agents, together
+              with continuous multi-signal perception that lets an agent keep watching the physical world
+              and speak up when something matters.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Open sensory interface</span>
+              <span class="tag">Arbitrary signals</span>
+              <span class="tag">Continuous perception</span>
+            </div>
+            <div class="card-actions">
+              <span>Paper and code coming soon</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="resources">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Resources</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="paper-card model-card">
+          <div class="paper-media">
+            <div class="awesome-shell">
+              <div class="awesome-shell-inner">
+                <span class="awesome-mini-tag">Community curated</span>
+                <strong>Awesome Omni</strong>
+                <p>
+                  A living repository that organizes the omni-modal landscape, including models, agents,
+                  skills, datasets, benchmarks, and tools.
+                </p>
+                <div class="awesome-chip-row">
+                  <span class="awesome-chip">Papers</span>
+                  <span class="awesome-chip">Datasets</span>
+                  <span class="awesome-chip">Benchmarks</span>
+                  <span class="awesome-chip">Tools</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="paper-body">
+            <div class="paper-topline">
+              <span class="paper-type">Community resource</span>
+              <span class="paper-status">Coming soon</span>
+            </div>
+            <h3>Awesome Omni <span>Curated resources for omni-modal intelligence</span></h3>
+            <p>
+              This repository will systematize <strong>omni-modal understanding and reasoning</strong>
+              through a continuously maintained collection of <strong>papers</strong>,
+              <strong>datasets</strong>, <strong>benchmarks</strong>, and <strong>tools</strong>, covering
+              omni-modal foundation models, agents, and skills.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Paper collections</span>
+              <span class="tag">Datasets and benchmarks</span>
+              <span class="tag">Community updates</span>
+            </div>
+            <div class="card-actions">
+              <a class="primary-link" href="https://github.com/Omni-Verses/awesome-omni" target="_blank" rel="noreferrer">GitHub repo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-note">
+        © Copyright 2026 Omni-Modal Intelligence (Omni-Verses). All rights reserved.
+      </div>
+      <div class="footer-contact">
+        Contact:
+        <a href="https://haofei.vip/" target="_blank" rel="noreferrer">Hao Fei</a>
+        (<a href="mailto:haofei7419@gmail.com">haofei7419@gmail.com</a>);
+        <a href="https://sqwu.top/" target="_blank" rel="noreferrer">Shengqiong Wu</a>
+        (<a href="mailto:shengqiongwu@gmail.com">shengqiongwu@gmail.com</a>).
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
