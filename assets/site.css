@@ -128,7 +128,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-of
 .work h3 span { display: block; margin-top: 6px; font: italic 400 17px/1.35 var(--serif); color: var(--rose-soft); }
 .work p { margin: 0 0 22px; text-align: justify; hyphens: auto; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.pending { font: italic 16px var(--serif); color: var(--muted); }
+.pending { align-self: center; font: italic 16px var(--serif); color: var(--muted); }
 .work-fig {
   display: block; position: relative; overflow: hidden;
   border: 1px solid var(--gold-soft);
